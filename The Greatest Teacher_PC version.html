@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jesus, the Greatest Teacher</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            overflow: hidden;
+            background-color: #f3f4f6;
+        }
+        .slide {
+            width: 100%;
+            height: 100vh;
+            display: flex;
+            flex-direction: row;
+            justify-content: center;
+            align-items: center;
+            flex-shrink: 0;
+            padding: 2rem;
+            text-align: center;
+            transition: transform 0.5s ease-in-out;
+            transform: translateX(100%);
+            position: absolute;
+            top: 0;
+            left: 0;
+            opacity: 0;
+            pointer-events: none;
+        }
+        .slide.active {
+            transform: translateX(0);
+            opacity: 1;
+            pointer-events: auto;
+        }
+        .slide-content-wrapper {
+            width: 60%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding-left: 1rem;
+        }
+        .slide-content {
+            max-width: 960px;
+            max-height: 80vh;
+            background-color: white;
+            padding: 3rem;
+            border-radius: 1.5rem;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            animation: fadeIn 1s ease-in-out;
+            overflow-y: auto;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .slide-title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: #1f2937;
+            margin-bottom: 1rem;
+        }
+        .slide-subtitle {
+            font-size: 1.25rem;
+            font-weight: 500;
+            color: #4b5563;
+            margin-bottom: 2rem;
+        }
+        .slide-text {
+            font-size: 1rem;
+            color: #374151;
+            line-height: 1.6;
+        }
+        .verse {
+            font-style: italic;
+            margin-top: 1rem;
+            color: #111827;
+        }
+        .footer {
+            margin-top: 2rem;
+            font-size: 0.875rem;
+            color: #6b7280;
+        }
+        .navigation-buttons {
+            position: fixed;
+            bottom: 2rem;
+            display: flex;
+            gap: 1rem;
+            z-index: 10;
+        }
+        .nav-button {
+            padding: 0.75rem 1.5rem;
+            border-radius: 9999px;
+            font-weight: 600;
+            color: white;
+            background-color: #4f46e5;
+            transition: background-color 0.3s, transform 0.2s;
+            cursor: pointer;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+        }
+        .nav-button:hover {
+            background-color: #4338ca;
+            transform: translateY(-2px);
+        }
+        .nav-button:disabled {
+            background-color: #d1d5db;
+            cursor: not-allowed;
+            transform: translateY(0);
+        }
+        .list-item {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 1rem;
+            text-align: left;
+        }
+        .list-number {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #4f46e5;
+            margin-right: 1rem;
+        }
+        .red-char {
+            color: #ef4444;
+        }
+        .slide-image-container {
+            width: 40%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem;
+        }
+        .slide-image {
+            width: 300px;
+            height: 400px;
+            object-fit: cover;
+            border-radius: 1.5rem;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            margin-top: 1rem;
+        }
+    </style>
+</head>
+<body class="bg-gray-100 flex items-center justify-center">
+    <!-- Slides Container -->
+    <div id="slides-container" class="relative w-full h-full">
+        <!-- Slide 1: R - Reference Verse -->
+        <div class="slide active" data-slide="0">
+            <div class="slide-image-container">
+                <div class="font-bold text-4xl uppercase tracking-widest text-blue-600 mb-4"><span class="red-char">R</span>ECHARGE</div>
+                <img id="slide-image-0" class="slide-image" src="https://imgur.com/d2w7jiz.png" alt="An artistic representation of Jesus speaking to a crowd of people in a warm, gentle style.">
+            </div>
+            <div class="slide-content-wrapper">
+                <div class="slide-content text-center">
+                    <h1 class="text-4xl md:text-5xl font-extrabold text-blue-600 leading-tight">What Makes Jesus the Greatest Teacher?</h1>
+                    <p class="text-lg md:text-xl text-gray-600 mt-4">A short exhortation by: Joey Arles O. Vergara</p>
+                    <p class="mt-6 font-semibold">Main Reference Verse: Matthew 7:28-29 (ESV)</p>
+                    <p class="verse">"And when Jesus finished these sayings, the crowds were astonished at his teaching, for he was teaching them as one who had authority, and not as their scribes."</p>
+                </div>
+            </div>
+        </div>
+        <!-- Slide 2: E - Entry Points -->
+        <div class="slide" data-slide="1">
+            <div class="slide-image-container">
+                <div class="font-bold text-4xl uppercase tracking-widest text-blue-600 mb-4">R<span class="red-char">E</span>CHARGE</div>
+                <img id="slide-image-1" class="slide-image" src="https://imgur.com/d2w7jiz.png" alt="An artistic representation of Jesus speaking to a crowd of people in a warm, gentle style.">
+            </div>
+            <div class="slide-content-wrapper">
+                <div class="slide-content text-left">
+                    <h2 class="slide-title bg-blue-600 text-white py-3 px-6 rounded-lg">E - Entry Points</h2>
+                    <p class="slide-text mt-6">Good morning, and thank you all for being here. This morning, I want to talk about Jesus, not just as Lord and Savior, but as the **ultimate master teacher**. You, as fellow teachers, understand the art and trial of this calling.</p>
+                </div>
+            </div>
+        </div>
+        <!-- Slide 3: C - Context -->
+        <div class="slide" data-slide="2">
+            <div class="slide-image-container">
+                <div class="font-bold text-4xl uppercase tracking-widest text-blue-600 mb-4">RE<span class="red-char">C</span>HARGE</div>
+                <img id="slide-image-2" class="slide-image" src="https://imgur.com/d2w7jiz.png" alt="An artistic representation of Jesus speaking to a crowd of people in a warm, gentle style.">
+            </div>
+            <div class="slide-content-wrapper">
+                <div class="slide-content text-left">
+                    <h2 class="slide-title bg-blue-600 text-white py-3 px-6 rounded-lg">C - Context</h2>
+                    <p class="slide-text mt-6">When Jesus began His ministry, He was a radical figure. He didn't have a formal degree, yet the people were captivated. His teaching wasn't a recitation of facts, it was different.</p>
+                    <p class="verse">"And they were astonished at his teaching, for he taught them as one who had authority, and not as the scribes." - Mark 1:22</p>
+                </div>
+            </div>
+        </div>
+        <!-- Slide 4: H - Honor -->
+        <div class="slide" data-slide="3">
+            <div class="slide-image-container">
+                <div class="font-bold text-4xl uppercase tracking-widest text-blue-600 mb-4">REC<span class="red-char">H</span>ARGE</div>
+                <img id="slide-image-3" class="slide-image" src="https://imgur.com/d2w7jiz.png" alt="An artistic representation of Jesus speaking to a crowd of people in a warm, gentle style.">
+            </div>
+            <div class="slide-content-wrapper">
+                <div class="slide-content text-left">
+                    <h2 class="slide-title bg-blue-600 text-white py-3 px-6 rounded-lg">H - Honor</h2>
+                    <p class="slide-text mt-6">Before we go any further, I want to truly honor the work you do. Teaching is a calling. You are NOT just educating; you are inspiring, mentoring, and guiding. You are shaping the next generation with tireless dedication.</p>
+                    <p class="verse">"And I am sure of this, that he who began a good work in you will bring it to completion at the day of Jesus Christ." - Philippians 1:6</p>
+                </div>
+            </div>
+        </div>
+        <!-- Slide 5: A - Admonish -->
+        <div class="slide" data-slide="4">
+            <div class="slide-image-container">
+                <div class="font-bold text-4xl uppercase tracking-widest text-blue-600 mb-4">RECH<span class="red-char">A</span>RGE</div>
+                <img id="slide-image-4" class="slide-image" src="https://imgur.com/d2w7jiz.png" alt="An artistic representation of Jesus speaking to a crowd of people in a warm, gentle style.">
+            </div>
+            <div class="slide-content-wrapper">
+                <div class="slide-content text-left">
+                    <h2 class="slide-title bg-blue-600 text-white py-3 px-6 rounded-lg">A - Admonish</h2>
+                    <p class="slide-text mt-6">As human teachers, we all face challenges. Sometimes, we can get so caught up in the syllabus or administrative demands that we lose sight of the heart of our mission. Our own wisdom and strength are limited, and we must turn to a greater source.</p>
+                </div>
+            </div>
+        </div>
+        <!-- Slide 6: R - Reteach Title Slide -->
+        <div class="slide" data-slide="5">
+            <div class="slide-image-container">
+                <div class="font-bold text-4xl uppercase tracking-widest text-blue-600 mb-4">RECHA<span class="red-char">R</span>GE</div>
+                <img id="slide-image-5" class="slide-image" src="https://imgur.com/d2w7jiz.png" alt="An artistic representation of Jesus speaking to a crowd of people in a warm, gentle style.">
+            </div>
+            <div class="slide-content-wrapper">
+                <div class="slide-content text-left">
+                    <h2 class="slide-title bg-blue-600 text-white py-3 px-6 rounded-lg">R - Reteach: Three Qualities of the Greatest Teacher</h2>
+                    <p class="slide-subtitle">Let’s explore what made Jesus the ultimate master teacher.</p>
+                </div>
+            </div>
+        </div>
+        <!-- Slide 7: Reteach - Quality 1 -->
+        <div class="slide" data-slide="6">
+            <div class="slide-image-container">
+                <div class="font-bold text-4xl uppercase tracking-widest text-blue-600 mb-4">RECHA<span class="red-char">R</span>GE</div>
+                <img id="slide-image-6" class="slide-image" src="https://imgur.com/d2w7jiz.png" alt="An artistic representation of Jesus speaking to a crowd of people in a warm, gentle style.">
+            </div>
+            <div class="slide-content-wrapper">
+                <div class="slide-content text-left">
+                    <h2 class="slide-title bg-blue-600 text-white py-3 px-6 rounded-lg">1. He Taught with Unquestionable Authority.</h2>
+                    <p class="slide-text mt-6">Unlike the scribes who simply quoted other rabbis, Jesus spoke with a power that resonated deep within people’s souls. His words were the ultimate truth, not just an interpretation of it.</p>
+                    <p class="verse">"for he was teaching them as one who had authority, and not as their scribes." - Matthew 7:29</p>
+                </div>
+            </div>
+        </div>
+        <!-- Slide 8: Reteach - Quality 2 -->
+        <div class="slide" data-slide="7">
+            <div class="slide-image-container">
+                <div class="font-bold text-4xl uppercase tracking-widest text-blue-600 mb-4">RECHA<span class="red-char">R</span>GE</div>
+                <img id="slide-image-7" class="slide-image" src="https://imgur.com/d2w7jiz.png" alt="An artistic representation of Jesus speaking to a crowd of people in a warm, gentle style.">
+            </div>
+            <div class="slide-content-wrapper">
+                <div class="slide-content text-left">
+                    <h2 class="slide-title bg-blue-600 text-white py-3 px-6 rounded-lg">2. He Taught with Parables, Making Complex Truths Simple.</h2>
+                    <p class="slide-text mt-6">He took profound spiritual concepts and explained them through relatable stories. His parables went straight to the heart, making timeless truths accessible to everyone.</p>
+                    <p class="verse">"All these things Jesus said to the crowds in parables; indeed, without a parable he said nothing to them." - Matthew 13:34</p>
+                </div>
+            </div>
+        </div>
+        <!-- Slide 9: Reteach - Quality 3 -->
+        <div class="slide" data-slide="8">
+            <div class="slide-image-container">
+                <div class="font-bold text-4xl uppercase tracking-widest text-blue-600 mb-4">RECHA<span class="red-char">R</span>GE</div>
+                <img id="slide-image-8" class="slide-image" src="https://imgur.com/d2w7jiz.png" alt="An artistic representation of Jesus speaking to a crowd of people in a warm, gentle style.">
+            </div>
+            <div class="slide-content-wrapper">
+                <div class="slide-content text-left">
+                    <h2 class="slide-title bg-blue-600 text-white py-3 px-6 rounded-lg">3. He Taught with a Personal Example, Living the Truth.</h2>
+                    <p class="slide-text mt-6">Jesus wasn't just a talking head; He was the living lesson. He didn’t just teach about love; **He loved the unlovable**. He gave us the ultimate example of how to live and teach.</p>
+                    <p class="verse">"For I have given you an example, that you also should do just as I have done to you." - John 13:15</p>
+                </div>
+            </div>
+        </div>
+        <!-- Slide 10: G - Generalize -->
+        <div class="slide" data-slide="9">
+            <div class="slide-image-container">
+                <div class="font-bold text-4xl uppercase tracking-widest text-blue-600 mb-4">RECHAR<span class="red-char">G</span>E</div>
+                <img id="slide-image-9" class="slide-image" src="https://imgur.com/d2w7jiz.png" alt="An artistic representation of Jesus speaking to a crowd of people in a warm, gentle style.">
+            </div>
+            <div class="slide-content-wrapper">
+                <div class="slide-content text-left">
+                    <h2 class="slide-title bg-blue-600 text-white py-3 px-6 rounded-lg">G - Generalize</h2>
+                    <p class="slide-text mt-6">Jesus was the greatest teacher because His authority was from God, His methods were simple and relatable, and His life was the ultimate example of the truths He taught. He showed us how to live a life in relationship with God.</p>
+                </div>
+            </div>
+        </div>
+        <!-- Slide 11: E - Encourage -->
+        <div class="slide" data-slide="10">
+            <div class="slide-image-container">
+                <div class="font-bold text-4xl uppercase tracking-widest text-blue-600 mb-4">RECHARG<span class="red-char">E</span></div>
+                <img id="slide-image-10" class="slide-image" src="https://imgur.com/d2w7jiz.png" alt="An artistic representation of Jesus speaking to a crowd of people in a warm, gentle style.">
+            </div>
+            <div class="slide-content-wrapper">
+                <div class="slide-content text-left">
+                    <h2 class="slide-title bg-blue-600 text-white py-3 px-6 rounded-lg">E - Encourage</h2>
+                    <p class="slide-text mt-6">As you go back into your classrooms, you have an incredible opportunity to **emulate the Greatest Teacher**. Your subject matter is important, but your **example is eternal**. Be a living example of kindness, integrity, and grace for your students.</p>
+                    <p class="verse">"Whatever you do, work heartily, as for the Lord and not for men." - Colossians 3:23</p>
+                </div>
+            </div>
+        </div>
+        <!-- Slide 12: Concluding Slide -->
+        <div class="slide" data-slide="11">
+            <div class="slide-image-container">
+                <div class="font-bold text-4xl uppercase tracking-widest text-blue-600 mb-4">RECHARG<span class="red-char">E</span></div>
+                <img id="slide-image-11" class="slide-image" src="https://imgur.com/d2w7jiz.png" alt="An artistic representation of Jesus speaking to a crowd of people in a warm, gentle style.">
+            </div>
+            <div class="slide-content-wrapper">
+                <div class="slide-content text-left">
+                    <h2 class="slide-title text-center text-blue-600 font-extrabold">Final Thought</h2>
+                    <p class="slide-text mt-6 font-bold text-center">While we may never be as great as Jesus Christ, we can be great enough to mentor our learners, helping them realize their potential as great members of our society.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Navigation Buttons -->
+    <div class="navigation-buttons">
+        <button id="prev-btn" class="nav-button" disabled>Previous</button>
+        <button id="next-btn" class="nav-button">Next</button>
+    </div>
+    <script>
+        const slides = document.querySelectorAll('.slide');
+        const nextBtn = document.getElementById('next-btn');
+        const prevBtn = document.getElementById('prev-btn');
+        let currentSlide = 0;
+
+        function showSlide(index) {
+            slides.forEach((slide, i) => {
+                if (i === index) {
+                    slide.classList.add('active');
+                } else {
+                    slide.classList.remove('active');
+                }
+            });
+            currentSlide = index;
+            updateButtonState();
+        }
+
+        function nextSlide() {
+            if (currentSlide < slides.length - 1) {
+                showSlide(currentSlide + 1);
+            }
+        }
+
+        function prevSlide() {
+            if (currentSlide > 0) {
+                showSlide(currentSlide - 1);
+            }
+        }
+
+        function updateButtonState() {
+            prevBtn.disabled = currentSlide === 0;
+            nextBtn.disabled = currentSlide === slides.length - 1;
+        }
+
+        nextBtn.addEventListener('click', nextSlide);
+        prevBtn.addEventListener('click', prevSlide);
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowRight' || e.key === ' ') {
+                nextSlide();
+            } else if (e.key === 'ArrowLeft') {
+                prevSlide();
+            }
+        });
+
+        window.onload = function() {
+            showSlide(0);
+        }
+    </script>
+</body>
+</html>
